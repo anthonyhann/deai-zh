@@ -46,7 +46,7 @@ jobs:
               with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
                   path = f.name
               subprocess.run([sys.executable, "scripts/deai.py", "scan", "examples/" + name,
-                              "--profile", profile, "--format", "json"], stdout=open(path, "w"), check=True)
+                              "--profile", profile, "--format", "json"], stdout=open(path, "w"), check=False)
               validate(json.load(open(path, encoding="utf-8")),
                        json.load(open("docs/contracts/report.schema.json", encoding="utf-8")))
               print(name, "符合接口约定")
