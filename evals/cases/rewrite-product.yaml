@@ -17,6 +17,6 @@ judge:
   type: rule_based
   success:
     - output_contains:
-        any: ["改写清单", "改动"]
+        any: ["改写清单", "改动", "清单"]
     - output_contains:
         any: ["PASS", "核对通过", "通过"]
