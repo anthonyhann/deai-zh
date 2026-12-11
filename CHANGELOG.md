@@ -2,6 +2,14 @@
 
 本项目的版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-12-11
+
+### 新增
+
+- 可以用官方安装器安装：`npx skills add anthonyhann/zh-deai`。
+- 新增安装脚本 `install.sh`：先调用官方安装器，再把 CatPaw 补上；本机没有 Node.js 时，直接下载仓库压缩包安装。支持 `--agents`、`--project`、`--copy`、`--tag`、`--dry-run`。
+- README 的安装说明改成了以这两种方式为主。
+
 ## [1.0.0] - 2026-12-11
 
 首个版本。
@@ -22,4 +30,5 @@
 - 五项整体特征的参考值只用少量文档试过，目前只提示比较明显的情况。
 - 「登录 / 登陆」「的 / 地 / 得」两组常见差错没有找到权威出处，没有收进规则库。
 
+[1.0.1]: https://github.com/anthonyhann/zh-deai/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/anthonyhann/zh-deai/releases/tag/v1.0.0

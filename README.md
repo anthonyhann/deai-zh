@@ -20,7 +20,7 @@ AI 写出来的中文有一股味道。小说里的人靠心跳和手指出场�
 
 **zh-deai** 按一套带出处的规则把这股味道标出来，改写时只动标出来的地方，改完再核对一遍原意有没有变。
 
-- **在 AI 助手里用**：说一句「用 zh-deai 改写这篇文章」，助手先检查、再改写、最后核对，交给你改写稿、改动清单和核对结果。
+- **在 AI 助手里用**：`npx skills add anthonyhann/zh-deai` 装进你的 AI 助手，然后说一句「用 zh-deai 改写这篇文章」。助手先检查、再改写、最后核对，交给你改写稿、改动清单和核对结果。
 - **在命令行里用**：一条命令出检查报告，不需要 AI，也不需要安装任何依赖。
 
 ## 🎬 动图演示
@@ -62,9 +62,39 @@ AI 写出来的中文有一股味道。小说里的人靠心跳和手指出场�
 
 ## 🚀 安装
 
-### 在 AI 助手里使用
+### 一条命令装进所有助手
 
-把仓库放进你所用工具的 skills 目录：
+```bash
+npx skills add anthonyhann/zh-deai
+```
+
+这是 [skills](https://github.com/vercel-labs/skills) 的官方安装器。它会检测本机装了哪些 AI 助手，再让你选择装到哪几个。支持 Claude Code、Codex、Cursor、OpenCode、OpenClaw、Gemini CLI、GitHub Copilot 等六十多种助手。需要 Node.js 22.20 或更高版本。
+
+```bash
+npx skills add anthonyhann/zh-deai -g          # 装到用户目录，所有项目都能用
+npx skills add anthonyhann/zh-deai@v1.0.0 -g    # 安装指定的版本
+```
+
+它还不支持 CatPaw。需要 CatPaw，或者本机没有 Node.js，用下面的安装脚本。
+
+### 用安装脚本
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh | bash
+```
+
+脚本先调用上面的官方安装器，再把 CatPaw 补上。本机没有 Node.js，或者官方安装器没有完成时，脚本改为直接下载仓库的压缩包，装进常见助手的 skills 目录。
+
+| 想做什么 | 命令 |
+| --- | --- |
+| 先看看会做什么 | `curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh \| bash -s -- --dry-run` |
+| 只装到某几个助手 | `bash install.sh --agents claude-code,codex,catpaw` |
+| 装到当前项目 | `bash install.sh --project` |
+| 复制文件，不建立链接 | `bash install.sh --copy` |
+
+把脚本保存到本地以后，直接用 `bash install.sh 选项` 的写法。
+
+### 手工放进 skills 目录
 
 ```bash
 # Claude Code
@@ -166,6 +196,7 @@ python3 scripts/deai.py verify examples/prd-before.md examples/prd-after.md --ch
 
 ```text
 zh-deai/
+├── install.sh               一条命令装进本机已经安装的 AI 助手
 ├── SKILL.md                 入口：命令、体裁、检查步骤、改写的规矩
 ├── scripts/
 │   ├── deai.py              检查、核对、自检
