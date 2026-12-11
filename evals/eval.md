@@ -1,4 +1,4 @@
-# zh-deai 评估入口
+# deai-zh 评估入口
 
 > 规则语义见 [`../SKILL.md`](../SKILL.md)；本文件只定义回归入口。
 

@@ -2,11 +2,21 @@
 
 本项目的版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.1.0] - 2026-12-11
+
+### 变更
+
+- 项目和 skill 的名称从 `zh-deai` 改为 `deai-zh`。含义没有变：`de-` 表示去掉，`ai` 指 AI 味，`zh` 表示中文。
+- 仓库地址改为 `https://github.com/anthonyhann/deai-zh`，旧地址会自动跳转。
+- 已安装旧版的用户重新运行一次安装命令即可。旧版的目录名是 `zh-deai`，重新安装后是 `deai-zh`，旧目录可以删除。
+
+两条命令没有变化，仍然是 `/deai` 和 `/deai-check`。
+
 ## [1.0.1] - 2026-12-11
 
 ### 新增
 
-- 可以用官方安装器安装：`npx skills add anthonyhann/zh-deai`。
+- 可以用官方安装器安装：`npx skills add anthonyhann/deai-zh`。
 - 新增安装脚本 `install.sh`：先调用官方安装器，再把 CatPaw 补上；本机没有 Node.js 时，直接下载仓库压缩包安装。支持 `--agents`、`--project`、`--copy`、`--tag`、`--dry-run`。
 - README 的安装说明改成了以这两种方式为主。
 
@@ -30,5 +40,6 @@
 - 五项整体特征的参考值只用少量文档试过，目前只提示比较明显的情况。
 - 「登录 / 登陆」「的 / 地 / 得」两组常见差错没有找到权威出处，没有收进规则库。
 
-[1.0.1]: https://github.com/anthonyhann/zh-deai/compare/v1.0.0...v1.0.1
-[1.0.0]: https://github.com/anthonyhann/zh-deai/releases/tag/v1.0.0
+[1.1.0]: https://github.com/anthonyhann/deai-zh/compare/v1.0.1...v1.1.0
+[1.0.1]: https://github.com/anthonyhann/deai-zh/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/anthonyhann/deai-zh/releases/tag/v1.0.0

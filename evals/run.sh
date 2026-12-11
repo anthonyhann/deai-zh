@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# zh-deai 评估 runner：脚本自检 + 规则正反例 + 成对样例 + 人写样例 + 行为用例配置与死链检查。
+# deai-zh 评估 runner：脚本自检 + 规则正反例 + 成对样例 + 人写样例 + 行为用例配置与死链检查。
 # 用法：bash evals/run.sh （在 skill 根目录执行；需 python3）
 set -u
 cd "$(dirname "$0")/.."

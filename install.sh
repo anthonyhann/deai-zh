@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# zh-deai 安装脚本：一条命令把 skill 装进本机已经安装的 AI 助手。
+# deai-zh 安装脚本：一条命令把 skill 装进本机已经安装的 AI 助手。
 #
 # 用法：
-#   curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/anthonyhann/deai-zh/main/install.sh | bash
 #   bash install.sh [--agents 名称,名称] [--project] [--copy] [--tag 版本号] [--no-npx] [--dry-run]
 #
 # 做法：
@@ -18,12 +18,12 @@
 #   --no-npx             不调用官方安装器，直接下载压缩包安装
 #   --dry-run            只显示会做什么，不实际安装
 #
-# 想从自己的分支或本地目录安装，用环境变量 ZH_DEAI_SOURCE 指定来源，例如 ZH_DEAI_SOURCE=./zh-deai bash install.sh
+# 想从自己的分支或本地目录安装，用环境变量 ZH_DEAI_SOURCE 指定来源，例如 ZH_DEAI_SOURCE=./deai-zh bash install.sh
 set -euo pipefail
 
 OWNER="anthonyhann"
-REPO="zh-deai"
-SKILL="zh-deai"
+REPO="deai-zh"
+SKILL="deai-zh"
 SOURCE="${ZH_DEAI_SOURCE:-$OWNER/$REPO}"
 REF="main"
 AGENTS=""
@@ -238,5 +238,5 @@ if [ "$DRY" = 1 ]; then
 fi
 
 say ""
-say "安装完成。打开助手，对它说「用 zh-deai 改写这篇文章」或者「/deai-check 看看这段话」。"
+say "安装完成。打开助手，对它说「用 deai-zh 改写这篇文章」或者「/deai-check 看看这段话」。"
 say "助手没有发现这个 skill 时，重启一次助手再试。"

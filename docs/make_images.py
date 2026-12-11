@@ -193,11 +193,11 @@ def typed(cmd, lines, pen, title, width=1040, height=720, tail=2600):
 
 def gif_scan(pen):
     cmd = "python3 scripts/deai.py scan examples/story-before.md --format human"
-    save_gif(*typed(cmd, scan_lines("examples/story-before.md"), pen, "终端 — zh-deai"), "scan.gif")
+    save_gif(*typed(cmd, scan_lines("examples/story-before.md"), pen, "终端 — deai-zh"), "scan.gif")
 
 
 def gif_verify(pen):
-    title, frames, durs = "终端 — zh-deai", [], []
+    title, frames, durs = "终端 — deai-zh", [], []
     ok = "python3 scripts/deai.py verify examples/story-before.md examples/story-after.md --changelog examples/story-changelog.md"
     f, d = typed(ok, [colorize(l) for l in run(ok.split(" "))], pen, title, height=560, tail=2400)
     frames, durs = frames + f, durs + d
@@ -215,7 +215,7 @@ def chat_frame(turns, pen, width=900, height=760):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, width, 44), fill=BOT_BG)
     pen.draw(d, 20, 29, "AI 助手", BOT_FG, True)
-    pen.draw(d, 110, 29, "在支持 SKILL.md 的助手里使用 zh-deai", BOT_DIM)
+    pen.draw(d, 110, 29, "在支持 SKILL.md 的助手里使用 deai-zh", BOT_DIM)
     y = 68
     for role, text in turns:
         paras = text.split("\n")
@@ -294,7 +294,7 @@ def gif_assistant(pen):
 def png_reports(pen):
     for src, profile, name in (("examples/story-before.md", None, "report-story.png"),
                                ("examples/prd-before.md", "product", "report-prd.png")):
-        img = terminal(scan_lines(src, profile), "终端 — zh-deai", pen)
+        img = terminal(scan_lines(src, profile), "终端 — deai-zh", pen)
         img.save(OUT / name, optimize=True)
         print("%-22s %6.0f KB  %s" % (name, (OUT / name).stat().st_size / 1024, img.size))
 

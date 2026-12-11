@@ -2,11 +2,11 @@
 
 <img src="docs/images/hero.png" alt="改前改后对比：左边的小说片段里，脚本标出了 8 处 AI 口癖，用红色底纹表示；右边是改写后的结果" width="880">
 
-# zh-deai
+# deai-zh
 
 ### 中文去 AI 味：把文字里的机器味洗掉，原意不动
 
-[![CI](https://github.com/anthonyhann/zh-deai/actions/workflows/ci.yml/badge.svg)](https://github.com/anthonyhann/zh-deai/actions/workflows/ci.yml)
+[![CI](https://github.com/anthonyhann/deai-zh/actions/workflows/ci.yml/badge.svg)](https://github.com/anthonyhann/deai-zh/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![rules](https://img.shields.io/badge/规则库-177%20条词句%20%2B%205%20项整体特征%20%2B%2013%20条上下文判断-3fb950)](#-规则库)
 [![python](https://img.shields.io/badge/Python-3.9%2B-3776ab?logo=python&logoColor=white)](scripts/deai.py)
@@ -18,9 +18,9 @@
 
 AI 写出来的中文有一股味道。小说里的人靠心跳和手指出场，开口就是「慢点吃，没人和你抢」；文章用「值得注意的是」开头，用「总而言之」收尾；需求文档里全是「闭环」「对齐」「合理」。
 
-**zh-deai** 按一套带出处的规则把这股味道标出来，改写时只动标出来的地方，改完再核对一遍原意有没有变。
+**deai-zh** 按一套带出处的规则把这股味道标出来，改写时只动标出来的地方，改完再核对一遍原意有没有变。
 
-- **在 AI 助手里用**：`npx skills add anthonyhann/zh-deai` 装进你的 AI 助手，然后说一句「用 zh-deai 改写这篇文章」。助手先检查、再改写、最后核对，交给你改写稿、改动清单和核对结果。
+- **在 AI 助手里用**：`npx skills add anthonyhann/deai-zh` 装进你的 AI 助手，然后说一句「用 deai-zh 改写这篇文章」。助手先检查、再改写、最后核对，交给你改写稿、改动清单和核对结果。
 - **在命令行里用**：一条命令出检查报告，不需要 AI，也不需要安装任何依赖。
 
 ## 🎬 动图演示
@@ -65,14 +65,14 @@ AI 写出来的中文有一股味道。小说里的人靠心跳和手指出场�
 ### 一条命令装进所有助手
 
 ```bash
-npx skills add anthonyhann/zh-deai
+npx skills add anthonyhann/deai-zh
 ```
 
 这是 [skills](https://github.com/vercel-labs/skills) 的官方安装器。它会检测本机装了哪些 AI 助手，再让你选择装到哪几个。支持 Claude Code、Codex、Cursor、OpenCode、OpenClaw、Gemini CLI、GitHub Copilot 等六十多种助手。需要 Node.js 22.20 或更高版本。
 
 ```bash
-npx skills add anthonyhann/zh-deai -g          # 装到用户目录，所有项目都能用
-npx skills add anthonyhann/zh-deai@v1.0.0 -g    # 安装指定的版本
+npx skills add anthonyhann/deai-zh -g          # 装到用户目录，所有项目都能用
+npx skills add anthonyhann/deai-zh@v1.0.0 -g    # 安装指定的版本
 ```
 
 它还不支持 CatPaw。需要 CatPaw，或者本机没有 Node.js，用下面的安装脚本。
@@ -80,14 +80,14 @@ npx skills add anthonyhann/zh-deai@v1.0.0 -g    # 安装指定的版本
 ### 用安装脚本
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/anthonyhann/deai-zh/main/install.sh | bash
 ```
 
 脚本先调用上面的官方安装器，再把 CatPaw 补上。本机没有 Node.js，或者官方安装器没有完成时，脚本改为直接下载仓库的压缩包，装进常见助手的 skills 目录。
 
 | 想做什么 | 命令 |
 | --- | --- |
-| 先看看会做什么 | `curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh \| bash -s -- --dry-run` |
+| 先看看会做什么 | `curl -fsSL https://raw.githubusercontent.com/anthonyhann/deai-zh/main/install.sh \| bash -s -- --dry-run` |
 | 只装到某几个助手 | `bash install.sh --agents claude-code,codex,catpaw` |
 | 装到当前项目 | `bash install.sh --project` |
 | 复制文件，不建立链接 | `bash install.sh --copy` |
@@ -98,16 +98,16 @@ curl -fsSL https://raw.githubusercontent.com/anthonyhann/zh-deai/main/install.sh
 
 ```bash
 # Claude Code
-git clone https://github.com/anthonyhann/zh-deai.git ~/.claude/skills/zh-deai
+git clone https://github.com/anthonyhann/deai-zh.git ~/.claude/skills/deai-zh
 
 # Codex
-git clone https://github.com/anthonyhann/zh-deai.git ~/.codex/skills/zh-deai
+git clone https://github.com/anthonyhann/deai-zh.git ~/.codex/skills/deai-zh
 
 # CatPaw
-git clone https://github.com/anthonyhann/zh-deai.git ~/.catpaw/skills/zh-deai
+git clone https://github.com/anthonyhann/deai-zh.git ~/.catpaw/skills/deai-zh
 
 # OpenClaw
-git clone https://github.com/anthonyhann/zh-deai.git ~/.openclaw/skills/zh-deai
+git clone https://github.com/anthonyhann/deai-zh.git ~/.openclaw/skills/deai-zh
 ```
 
 其他支持 `SKILL.md` 的工具，放进它约定的 skills 目录即可。目录位置以你所用工具的说明为准。
@@ -115,8 +115,8 @@ git clone https://github.com/anthonyhann/zh-deai.git ~/.openclaw/skills/zh-deai
 ### 只用命令行
 
 ```bash
-git clone https://github.com/anthonyhann/zh-deai.git
-cd zh-deai
+git clone https://github.com/anthonyhann/deai-zh.git
+cd deai-zh
 python3 scripts/deai.py scan examples/story-before.md --format human
 ```
 
@@ -195,7 +195,7 @@ python3 scripts/deai.py verify examples/prd-before.md examples/prd-after.md --ch
 目录结构：
 
 ```text
-zh-deai/
+deai-zh/
 ├── install.sh               一条命令装进本机已经安装的 AI 助手
 ├── SKILL.md                 入口：命令、体裁、检查步骤、改写的规矩
 ├── scripts/

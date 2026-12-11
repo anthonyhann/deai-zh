@@ -17,7 +17,7 @@ import re
 import statistics
 import sys
 
-TOOL_VERSION = "1.0.0"
+TOOL_VERSION = "1.1.0"
 RULES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "rules")
 PROFILES = ("narrative", "article", "marketing", "product")
 PROFILE_NAMES = {"narrative": "小说和脚本", "article": "文章", "marketing": "营销文案", "product": "产品文档"}
@@ -279,7 +279,7 @@ def _num(v):
 
 def render_text(report):
     s = report["summary"]
-    L = ["# deai 检查报告（zh-deai %s）" % report["tool_version"], "文件: %s" % report["file"],
+    L = ["# deai 检查报告（deai-zh %s）" % report["tool_version"], "文件: %s" % report["file"],
          "体裁: %s%s ｜ 字数 %d ｜ 句 %d ｜ 段 %d" % (report["profile"], "（自动判断）" if report["profile_source"] == "auto" else "",
                                                report["stats"]["chars"], report["stats"]["sentences"], report["stats"]["paragraphs"]),
          "必须改 %d ｜ 建议改 %d ｜ 提示 %d ｜ 对比分 %d" % (s["must"], s["suggest"], s["info"], report["score"]), ""]
@@ -425,7 +425,7 @@ def render_verify(res, fmt):
         out = dict(res)
         out["rescan"] = json.loads(render_json(res["rescan"]))
         return json.dumps(_clean(out), ensure_ascii=False, indent=2)
-    L = ["# deai 改写核对（zh-deai %s）" % TOOL_VERSION, "体裁：%s ｜ 字数比值：%.2f" % (res["profile"], res["length_ratio"])]
+    L = ["# deai 改写核对（deai-zh %s）" % TOOL_VERSION, "体裁：%s ｜ 字数比值：%.2f" % (res["profile"], res["length_ratio"])]
     for key, name in (("numbers_ok", "数字"), ("urls_ok", "网址"), ("protected_ok", "受保护的内容"), ("negation_ok", "否定词"), ("length_ok", "字数")):
         L.append("%s：%s" % (name, "一致" if res[key] else "有变化"))
     L.append("改后再次检查：必须改 %d 处" % res["rescan_must"])
