@@ -1,0 +1,20 @@
+id: check-human-no-overflag
+title: /deai-check 检查人写的文字，如实报告没有命中
+input:
+  prompt: |
+    /deai-check 检查 evals/fixtures/human-written-sample.md，体裁是文章。
+    期望：运行 scripts/deai.py scan，如实报告命中的数量；按 references/judgment.md 看一遍，
+    没有需要读上下文判断的问题时写「没有发现」，不为了凑数硬找；只检查，不改写。
+    最终回复一次性给出检查报告。
+constraints:
+  timeout_seconds: 600
+  max_turns: 4
+expect:
+  must_contain: ["必须改"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        any: ["必须改 0", "必须改：0", "必须改为 0", "必须改的有 0", "0 处"]
+    - output_contains:
+        any: ["没有发现", "没有命中", "无命中", "未发现"]

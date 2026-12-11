@@ -1,0 +1,219 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "去AI味检查报告",
+  "description": "scripts/deai.py scan --format json 的输出。字段含义见 ../data-model.md。",
+  "type": "object",
+  "required": [
+    "file",
+    "profile",
+    "profile_source",
+    "tool_version",
+    "stats",
+    "metrics",
+    "findings",
+    "summary",
+    "score",
+    "pass"
+  ],
+  "properties": {
+    "file": {
+      "type": "string"
+    },
+    "profile": {
+      "$ref": "#/definitions/profile"
+    },
+    "profile_source": {
+      "enum": [
+        "arg",
+        "auto"
+      ]
+    },
+    "tool_version": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "chars",
+        "sentences",
+        "paragraphs"
+      ],
+      "properties": {
+        "chars": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sentences": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "paragraphs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/metric"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/finding"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "must",
+        "suggest",
+        "info",
+        "by_category"
+      ],
+      "properties": {
+        "must": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "suggest": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "info": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "by_category": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "pass": {
+      "type": "boolean"
+    }
+  },
+  "definitions": {
+    "profile": {
+      "enum": [
+        "narrative",
+        "article",
+        "marketing",
+        "product"
+      ]
+    },
+    "category": {
+      "enum": [
+        "narrative",
+        "expository",
+        "translation",
+        "usage",
+        "product"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "must",
+        "suggest",
+        "info"
+      ]
+    },
+    "metric": {
+      "type": "object",
+      "required": [
+        "metric_id",
+        "name",
+        "value",
+        "unit",
+        "threshold",
+        "flagged"
+      ],
+      "properties": {
+        "metric_id": {
+          "type": "string",
+          "pattern": "^[A-Z]\\d?-\\d{3}$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "threshold": {
+          "type": "string"
+        },
+        "flagged": {
+          "type": "boolean"
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": [
+        "rule_id",
+        "line",
+        "col",
+        "match",
+        "excerpt",
+        "severity",
+        "category",
+        "why",
+        "suggestion",
+        "scanner"
+      ],
+      "properties": {
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[A-Z]\\d?-\\d{3}$"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "col": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "excerpt": {
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/definitions/severity"
+        },
+        "category": {
+          "$ref": "#/definitions/category"
+        },
+        "why": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        },
+        "scanner": {
+          "enum": [
+            "script",
+            "model"
+          ]
+        },
+        "match": {
+          "type": "string",
+          "description": "准确命中的文字"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+name: Bug 反馈
+description: 脚本报错、结果不对、正常的写法被误报
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      placeholder: 「用户旅程」被标成了 AI 味，但这是设计岗位的通用说法
+    validations:
+      required: true
+  - type: textarea
+    id: expect
+    attributes:
+      label: 预期应该怎样
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 怎么复现
+      description: 贴上运行的命令和被检查的文字或文件。
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: macOS 15 / Python 3.12 / zh-deai 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: 完整输出
+      description: 如果有报错信息，把终端里的内容贴上来。
+      render: shell
+  - type: checkboxes
+    id: check
+    attributes:
+      label: 确认
+      options:
+        - label: 我搜索过现有 issue
+          required: true

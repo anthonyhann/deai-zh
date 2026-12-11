@@ -1,0 +1,182 @@
+# 去 AI 味：词和句式规则。每行一条，列之间用制表符分隔；以 # 开头的行是注释。
+# 列：id  kind  category  match  severity  scopes  except  why  fix  source  status
+# scopes 写适用体裁，用逗号分隔；在体裁后面加「:严重程度」可以单独调整，例如 product:info。
+# except 写「引号」表示命中在引号里时不报，写「术语表」表示命中属于术语表时不报；其他文字只是给人看的说明。
+# source 里的编号见 references/sources.md。status 为 needs-review 的规则照常检查，但出处或判断标准还待确认。
+A-001	phrase	narrative	心跳漏了一拍	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	用户、N3	active
+A-002	phrase	narrative	破案了	suggest	narrative	推理、刑侦题材里指案件告破时不改	对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户	active
+A-003	phrase	narrative	意味深长	suggest	narrative		神态描写套话，没有写清楚人物到底什么表情。	写清楚人物做了什么、看了哪里。	维护者补充	needs-review
+A-004	phrase	narrative	似笑非笑	suggest	narrative		神态描写套话。	写清楚人物到底什么表情。	维护者补充	needs-review
+A-005	phrase	narrative	挑了挑眉	suggest	narrative		神态描写套话。	换成一个具体的动作，或者删掉。	维护者补充	needs-review
+A-006	phrase	narrative	薄唇	suggest	narrative		外貌描写套话。	只写和情节有关的外貌。	维护者补充	needs-review
+A-007	phrase	narrative	宛如	info	narrative		AI 偏爱的高频书面词，连着用会显得机械。	换成「像」「好像」，或者直接写比喻的本体。	N3、N4	active
+A-008	phrase	narrative	不禁	info	narrative		AI 偏爱的高频书面词，连着用会显得机械。	删掉，直接写人物做了什么。	N3、N4	active
+A-009	phrase	narrative	深深地	info	narrative		AI 偏爱的高频程度副词。	删掉，或者换成更具体的说法。	N3、N4	active
+A-010	pattern	narrative	呼吸(一滞|一窒|一顿|一紧|一促)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1、N3	active
+A-011	pattern	narrative	(心口|胸口)(一紧|一闷|发紧|发闷)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1	active
+A-012	pattern	narrative	一股寒意[^\n。]{0,12}(窜|涌|爬|漫)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N3	active
+A-013	pattern	narrative	冷汗(顺着|从|湿了|浸湿|冒了)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1	active
+A-014	pattern	narrative	(脊背|后背|后颈)(一凉|发凉|发麻|窜起)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N3	active
+A-015	pattern	narrative	指节(因[^，。\n]{0,10})?(泛白|发白)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1、N3	active
+A-016	pattern	narrative	瞳孔(骤然|猛地|骤地|忽然|猛)?(一)?(收缩|缩了缩|缩小|一缩)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1	active
+A-017	pattern	narrative	喉结(上下)?(滚动|动了动|滚了滚)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	维护者补充	needs-review
+A-018	pattern	narrative	攥紧(了)?(拳头|手心|衣角|被角|床单|手指|掌心)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1	active
+A-019	pattern	narrative	指甲(掐进|陷入|刺进|扣进)(了)?(掌心|手心)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N3	active
+A-020	pattern	narrative	眼眶(瞬间|猛地|忽然)?(一)?(湿润|泛红|发红|发热)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	维护者补充	needs-review
+A-021	pattern	narrative	一股[^\n。]{1,6}(涌上心头|涌了上来|涌上来了)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	N1	active
+A-022	pattern	narrative	太阳穴(突突|青筋)	suggest	narrative		用身体反应代替情绪，是 AI 写故事最常见的习惯。	写出人物的情绪，或者写他接着做了什么。	维护者补充	needs-review
+A-023	pattern	narrative	空气(仿佛|似乎|好像)(一下子)?(凝固|凝滞|冻结)	suggest	narrative		用环境来映射人物内心，读者看不出人物自己的感受。	直接写人物此刻的感受或打算。	N1、N3	active
+A-024	pattern	narrative	时间(仿佛|似乎|好像)(在这一刻)?(静止|停止|慢了下来|放缓)	suggest	narrative		用环境来映射人物内心，读者看不出人物自己的感受。	直接写人物此刻的感受或打算。	N3	active
+A-025	pattern	narrative	(灯光|光线|周围)(似乎|仿佛|好像)(一下子)?(暗了下来|安静下来)	suggest	narrative		用环境来映射人物内心，读者看不出人物自己的感受。	直接写人物此刻的感受或打算。	N3	active
+A-026	pattern	narrative	弥漫着[^\n。]{0,8}(气息|味道)	suggest	narrative		嗅觉意象加比喻，是 AI 常用的开场。	删掉，或者写一个和情节有关的细节。	N1	active
+A-027	pattern	narrative	这(笔|个)账[，,、\s]*(先)?(我)?(记着|记住|记下了|记下)	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户、N10	active
+A-028	pattern	narrative	声音没(有)?抖[，,]\s*但比刚才(稳|平静|沉|轻)	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户、N10	active
+A-029	pattern	narrative	比(之前|刚才|上次|哪一次)的?(都|更|还要)?(重|轻|沉|稳)	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户、N10	active
+A-030	pattern	narrative	慢(慢|点)(吃|喝|用)[，,]\s*没(人|谁)?[^，。\n]{0,6}抢	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户	active
+A-031	pattern	narrative	(睡吧|休息吧|你先睡)[，,]\s*我(守着|看着|在这儿)	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户	active
+A-032	pattern	narrative	(你|你们)(去|走)[，,]\s*我(跟|跟着|随后就到)	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户	active
+A-033	pattern	narrative	这(句)?话[，,、\s]*(我)?(记着|记住|记下)(了)?	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户、N10	active
+A-034	pattern	narrative	(行|好|成)[，,]\s*我认(了)?	suggest	narrative		对话里克制又工整的台词，AI 经常这样写。	改成这个人物平时会说的话，可以短一些、随便一些。	用户	active
+A-035	pattern	narrative	(拿|递|点|倒|抬|张)了[^，。\n]{1,12}[，,]\s*没(抽|喝|吃|点|动|说话|开口)	suggest	narrative		先做一个动作，再说没有完成，是 AI 常用的克制写法。	保留动作，删掉「没……」，或者换一个真正能表现犹豫的动作。	用户	active
+A-036	pattern	narrative	低吼(一声|道|着)?	suggest	narrative		对话标签套话。	写清楚人物说了什么，语气留给对话内容本身。	用户	active
+A-037	pattern	narrative	理智的弦(绷断|断了|断开|几欲绷断)	suggest	narrative		比喻套话。	写出人物此刻失控的表现。	用户	active
+A-038	pattern	narrative	最后一丝理智	suggest	narrative		比喻套话。	写出人物此刻失控的表现。	维护者补充	needs-review
+A-039	pattern	narrative	一抹(笑|苦笑|冷笑|弧度|苦涩|温柔|不易察觉)	suggest	narrative		神态描写套话。	写清楚人物做了什么。	维护者补充	needs-review
+A-040	pattern	narrative	扯了扯嘴角|勾起了?(一抹)?(弧度|嘴角)|嘴角(勾起|扬起|扯出)	suggest	narrative		神态描写套话。	写清楚人物做了什么。	维护者补充	needs-review
+A-041	pattern	narrative	眸(子|色|底|光)	suggest	narrative		AI 写外貌时偏爱用的词。	换成「眼睛」「目光」，或者删掉。	维护者补充	needs-review
+A-042	pattern	narrative	这(个)?故事(告诉|让我们懂得|教会[^\n。]{1,6})	suggest	narrative	寓言、儿童故事结尾的教训句不改	AI 写故事时忍不住直接点明主题。	删掉点题的句子，让情节自己说话。	N1、N3	active
+A-043	pattern	narrative	(那一刻|那一瞬间|这一刻)[，,]?\s*(他|她|我)(终于)?明白(了)?	suggest	narrative		AI 写故事时忍不住直接点明主题。	写出人物明白了什么、接着做了什么。	N1	active
+B-001	phrase	expository	值得注意的是	suggest	article,marketing,product:info		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E1、E5、E6、E12	active
+B-002	phrase	expository	需要指出的是	suggest	article,marketing,product:info		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E1、E5、E6	active
+B-003	phrase	expository	不得不说	suggest	article,marketing,product:info		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E3、E6、E7	active
+B-004	phrase	expository	有一说一	suggest	article,marketing		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E3、E6、E7	active
+B-005	phrase	expository	毫无疑问	info	article,marketing		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E5、E6	active
+B-006	phrase	expository	说到底	info	article,marketing		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E3、E6、E7	active
+B-007	phrase	expository	众所周知	suggest	article,marketing		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	维护者补充	needs-review
+B-008	phrase	expository	首先	suggest	article,marketing,product:info		机械的排序词。	删掉，或者用内容本身的顺序来连接。	E1、E3、E5、E7	active
+B-009	phrase	expository	其次	suggest	article,marketing,product:info		机械的排序词。	删掉，或者用内容本身的顺序来连接。	E1、E3、E5、E7	active
+B-010	phrase	expository	总而言之	suggest	article,marketing,product:info		公式化的收尾。	删掉，直接写结论。	E1、E3、E5、E12	active
+B-011	phrase	expository	综上所述	suggest	article,marketing,product:info		公式化的收尾。	删掉，直接写结论。	E1、E3、E5、E12	active
+B-012	phrase	expository	未来可期	suggest	article,marketing		没有具体计划的乐观收尾。	写出接下来要做什么。	E4、E6、E7	active
+B-013	phrase	expository	拭目以待	suggest	article,marketing		没有具体计划的乐观收尾。	写出接下来要做什么。	维护者补充	needs-review
+B-014	phrase	expository	很多人不知道的是	suggest	article,marketing		把普通信息包装成独家观点。	删掉，直接说这件事。	E7	active
+B-015	phrase	expository	赋能	suggest	article,marketing,product:info		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-016	phrase	expository	抓手	suggest	article,marketing,product:info		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-017	phrase	expository	闭环	suggest	article,marketing,product:info	术语表	被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-018	phrase	expository	底层逻辑	suggest	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-019	phrase	expository	顶层设计	suggest	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-020	phrase	expository	颗粒度	suggest	article,marketing,product:info		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-021	phrase	expository	护城河	info	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-022	phrase	expository	降维打击	suggest	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-023	phrase	expository	拉通	suggest	article,marketing,product:info		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-024	phrase	expository	对齐	info	article,marketing,product:info		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-025	phrase	expository	赛道	info	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-026	phrase	expository	打法	info	article,marketing		被用滥的商业套话。	换成团队平时说话的词，或者直接说这件事是什么。	E7	active
+B-027	phrase	expository	深耕	suggest	article,marketing		空泛的资历包装。	写清楚做了多少年、做过什么。	E2、E5	active
+B-028	phrase	expository	至关重要	suggest	article,marketing,product:info		显得宏大，没有具体信息。	写出具体是什么、做了什么。	E2、E5	active
+B-029	phrase	expository	彰显	suggest	article,marketing		表面分析，把「是什么」说成「意味着什么」。	直接写发生了什么。	E5、E7	active
+B-030	phrase	expository	全方位	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-031	phrase	expository	一站式	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-032	phrase	expository	极致	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-033	phrase	expository	卓越	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-034	phrase	expository	打造	info	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-035	phrase	expository	助力	suggest	article,marketing,product:info		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-036	phrase	expository	旨在	suggest	article,marketing,product:info		公文腔，一句里说了等于没说。	直接写做了什么。	维护者补充	needs-review
+B-037	phrase	expository	致力于	suggest	article,marketing,product:info		公文腔，一句里说了等于没说。	直接写做了什么。	维护者补充	needs-review
+B-038	pattern	expository	不可否认(的)?(是|[，,])	suggest	article,marketing		清嗓子式的铺垫，删掉不影响意思。	直接删掉，从下一句开始。	E3、E6	active
+B-039	pattern	expository	(^|[。！？\n]\s*)总之[，,]	suggest	article,marketing		公式化的收尾。	删掉，直接写结论。	E1、E3	active
+B-040	pattern	expository	不是[^。！？\n]{1,24}[，,]?\s*而是	suggest	article,marketing,product:info		制造对立或递进，是 AI 最爱用的句式之一。	改成一句直接陈述的话，只留一层意思。	E4、E6、E7	active
+B-041	pattern	expository	不仅(是)?[^。！？\n]{1,24}[，,]?\s*(更|还|也)是	suggest	article,marketing,product:info		制造对立或递进，是 AI 最爱用的句式之一。	改成一句直接陈述的话，只留一层意思。	E4、E6	active
+B-042	pattern	expository	在(当今|这个|如今|如今这个)[^\n。]{0,14}(的)?时代	suggest	article,marketing		和主题无关的万能开场。	删掉，从和主题有关的事写起。	E2、E6	active
+B-043	pattern	expository	让我们(一起)?	suggest	article,marketing,product:info		机械的引导词。	删掉，直接说事。	E1	active
+B-044	pattern	expository	(开启|开创|翻开)了?[^\n。]{0,10}新(的)?(篇章|纪元|一页)	suggest	article,marketing,product:info		升华式套话。	删掉，写出实际发生了什么变化。	维护者补充	needs-review
+B-045	pattern	expository	真正(的)?(关键|重要|核心)(的)?(在于|是)	suggest	article,marketing,product:info		把普通信息包装成独家观点。	删掉「真正的关键在于」，直接说。	E7	active
+B-046	pattern	expository	最(关键|重要)的一点[：:]	suggest	article,marketing		悬念套路。	删掉，直接说这一点。	E7	active
+B-047	pattern	expository	(有?专家|业内人士|相关专家)(表示|指出|认为)	info	article,marketing,product:info		没有说明是哪位专家。	写明姓名和身份；写不出来就删掉。	E4、E7	active
+B-048	pattern	expository	研究表明[，,]	info	article,marketing		没有说明是哪项研究。	写明研究名称和出处；写不出来就删掉。	E4、E7	active
+B-049	pattern	expository	(^|\n)[^\n]{2,30}[？?]\s*\n?\s*(答案|其实是|是因为|很简单|无非是)	info	article,marketing		设问自答，铺垫比内容长。	删掉问题，直接回答。	E6	active
+B-050	pattern	expository	(但|可是)(这里)?有(一个|个)?问题[。！？]	info	article,marketing		段落结尾用一句短话制造悬念。	删掉，直接说问题是什么。	E6	active
+B-051	pattern	expository	(产生|带来|具有)?深刻(的)?(影响|变革|意义)	suggest	article,marketing,product:info		显得宏大，没有具体信息。	写出具体是什么、做了什么。	E2、E5	active
+B-052	pattern	expository	革命性(的)?(突破|变化|进步|创新)	suggest	article,marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	E2、E5	active
+B-053	pattern	expository	无缝(衔接|对接|连接|体验)	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-054	pattern	expository	(引领|重塑|颠覆)(行业|潮流|未来|新时代|格局|体验|认知|传统)	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-055	pattern	expository	开启[^\n。]{1,12}(之旅|新体验|新模式)	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+B-056	pattern	expository	探索[^\n。]{1,12}(的)?(奥秘|乐趣|可能性|无限可能)	suggest	marketing		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+C-001	pattern	translation	(进行|开展)(了|一个|一次|一系列|进一步)?(研究|分析|讨论|优化|调整|说明|阐述|介绍|部署|实施|检查|评估|总结|沟通|确认|对比|比较|测试|验证|排查|梳理|培训|演练)	suggest	all		名词化的动词，是翻译腔。	去掉「进行」或「开展」，直接用后面的动词，例如「进行优化」改成「优化」。	维护者补充	needs-review
+C-002	pattern	translation	被[^。\n]{1,12}所(感动|震撼|吸引|困扰|影响|折服|打动)	suggest	all		翻译腔。	改成「被……感动」或者直接写感受。	维护者补充	needs-review
+C-003	pattern	translation	对于[^。\n]{1,15}(而言|来说)	info	article,marketing,product		翻译腔，多数时候可以删掉。	删掉，或者改成「对……来说」。	维护者补充	needs-review
+C-004	pattern	translation	基于[^。\n]{1,12}(的)?(考虑|背景|原因|情况|出发点)	info	article,marketing,product		公文腔。	直接写原因。	维护者补充	needs-review
+C-005	pattern	translation	有着(重要|深远|巨大|十分重要|积极)(的)?(意义|影响|作用|价值)	suggest	article,marketing,product:info		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+C-006	pattern	translation	具有(重要|深远|重大|十分重要)(的)?(意义|影响|作用)	suggest	article,marketing,product:info		显得宏大，没有具体信息。	写出具体是什么、做了什么。	维护者补充	needs-review
+C-007	pattern	translation	[\u4e00-\u9fff]{2,4}化(建设|进程|水平|能力提升)	info	article,marketing,product		公文腔。	写出具体做了什么。	维护者补充	needs-review
+C-008	pattern	translation	保驾护航	suggest	article,marketing,product:info		公文腔套话。	写出具体提供了什么支持。	维护者补充	needs-review
+C-009	phrase	translation	有效地	info	article,marketing,product		公文腔副词，删掉不影响意思。	删掉。	维护者补充	needs-review
+C-010	phrase	translation	大力	info	article,marketing,product		公文腔副词。	写出具体投入了多少。	维护者补充	needs-review
+C-011	phrase	translation	切实	info	article,marketing,product	切实可行	公文腔副词。	删掉。	维护者补充	needs-review
+C-012	phrase	translation	予以	info	product		公文腔。	换成具体的动词。	维护者补充	needs-review
+D-001	phrase	usage	帐号	must	all	引号	错别字。	改成「账号」。	YJ、GW	active
+D-002	phrase	usage	帐户	must	all	引号	错别字。	改成「账户」。	YJ、GW	active
+D-003	phrase	usage	松驰	must	all	引号	错别字。	改成「松弛」。	YJ	active
+D-004	phrase	usage	挤身	must	all	引号	错别字。	改成「跻身」。	YJ	active
+D-005	phrase	usage	裹腹	must	all	引号	错别字。	改成「果腹」。	YJ	active
+D-006	phrase	usage	电光火石	must	all	引号	错别字。	改成「电光石火」。	YJ	active
+D-007	phrase	usage	天燃气	must	all	引号	错别字。	改成「天然气」。	YJ	active
+D-008	phrase	usage	窜红	must	all	引号	错别字。	改成「蹿红」。	YJ	active
+D-009	phrase	usage	神祗	must	all	引号	错别字。	改成「神祇」。	YJ	active
+D-010	phrase	usage	修茸	must	all	引号	错别字。	改成「修葺」。	YJ	active
+D-011	phrase	usage	布署	must	all	引号	错别字。	改成「部署」。	GW	active
+D-012	phrase	usage	己经	must	all	引号	错别字。	改成「已经」。	GW	active
+D-013	phrase	usage	至高点	must	all	引号	错别字。	改成「制高点」。	YJ	active
+D-014	phrase	usage	散弹枪	must	all	引号	错别字。	改成「霰弹枪」。	YJ	active
+D-015	phrase	usage	撅嘴	must	all	引号	错别字。	改成「噘嘴」。	YJ	active
+D-016	phrase	usage	自已	must	all	引号	错别字。	改成「自己」。	BJ	active
+D-017	phrase	usage	时侯	must	all	引号	错别字。	改成「时候」。	BJ	active
+D-018	phrase	usage	巨擎	must	all		指杰出人物时应当写「巨擘」。	改成「巨擘」。	YJ	active
+D-019	phrase	usage	舔着脸	suggest	all		规范写法是「觍着脸」，口语里常写成「舔着脸」。	改成「觍着脸」。	YJ	active
+D-020	phrase	usage	涉及到	must	all		「及」就是「到」的意思，多了一个字。	改成「涉及」。	ZM	active
+D-021	phrase	usage	赠与给	must	all		「给」字多余。	改成「赠与」。	BJ	active
+D-022	phrase	usage	继续延续	must	all		「继续」和「延续」意思重复。	留一个词。	BJ	active
+D-023	phrase	usage	其它	suggest	all		规范写法是「其他」。	改成「其他」。	GW	active
+D-024	phrase	usage	来回穿梭	suggest	all		「穿梭」本身就含往返的意思。	改成「穿梭」。	ZM	active
+D-025	phrase	usage	不孚众望	info	all		意思是不能使大家信服，是贬义，不要用来称赞人。	想表达称赞时用「不负众望」。	YJ	active
+D-026	pattern	usage	过度(期|阶段|时期|政府)	must	all		这里表示的是「过渡」，从一个阶段到另一个阶段。	改成「过渡」。	YJ	active
+D-027	pattern	usage	截止\s*\d{1,4}\s*月\s*\d{1,2}\s*日|截止\s*\d{1,2}\s*(日|号)|截止(目前|现在|今天|昨天|明天|本月|月底|年底)	must	all		「截止」后面不能直接跟时间。	改成「截至」。	GW	active
+D-028	pattern	usage	凯旋(归来|而归|归来|归)|胜利凯旋	must	all		「凯旋」已经包含胜利和归来的意思。	改成「凯旋」。	ZM、ZK	active
+D-029	pattern	usage	近\d+多(个|件|人|家|次|条|位|名)	must	all		「近」和「多」不能同时用。	去掉其中一个。	BJ	active
+D-030	pattern	usage	做出(决定|贡献|牺牲|努力|回应|调整|改变|让步|选择|判断|承诺)	suggest	all		抽象的事情习惯上搭配「作」。	改成「作出」。	GW	active
+D-031	pattern	usage	(^|[。！？\n])\s*期间[，,]	suggest	all		「期间」前面需要有修饰语，单独用显得没头没尾。	改成「其间」或「在此期间」。	GW	active
+D-032	pattern	usage	启用[^。\n]{0,6}(人员|干部|员工|新人|人才)	suggest	all		「启用」用于物，「起用」用于人。	改成「起用」。	YJ	active
+E-001	phrase	product	不变量	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-002	phrase	product	闸门	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-003	phrase	product	权威源	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-004	phrase	product	裁定	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-005	phrase	product	锚点	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-006	phrase	product	合理	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-007	phrase	product	适当	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-008	phrase	product	尽量	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-009	phrase	product	友好	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-010	phrase	product	灵活	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-011	phrase	product	必要时	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-012	phrase	product	快速	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-013	phrase	product	良好	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-014	phrase	product	足够	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-015	phrase	product	优雅	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-016	phrase	product	简洁	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-017	phrase	product	正确	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-018	phrase	product	正常	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-019	phrase	product	尽快	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-020	phrase	product	适时	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-021	phrase	product	相应地	suggest	product		含糊的说法，不同的人理解不一样。	改成能判定的说法：写出数量、时间或条件。	内部复盘	active
+E-022	pattern	product	(?<!用户)(?<!客户)(?<!学习)旅程	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-023	pattern	product	(?<!统计)(?<!计算)(?<!数据)口径	suggest	product		自造术语或中英直译的词，团队平时不这么说。	换成团队平时说话的词。	内部复盘	active
+E-024	pattern	product	本文(将|主要|旨在)	suggest	product,article		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	内部复盘	active
+E-025	pattern	product	本(节|章|部分)(将|主要介绍|介绍)	suggest	product		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	内部复盘	active
+E-026	pattern	product	如上所述	suggest	product,article		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	内部复盘	active
+E-027	pattern	product	下文(将|会)	suggest	product,article		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	内部复盘	active
+E-028	pattern	product	接下来我们(来|将|一起)?	suggest	article,marketing,product:info		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	E1	active
+E-029	pattern	product	以上就是[^\n。]{0,30}[。！]?\s*$	info	article,marketing,product		元话语：说「这篇文档要说什么」，而不是直接说。	删掉，直接写内容。	维护者补充	needs-review
+E-030	pattern	product	([^\s→｜|]{1,12}\s*→\s*){4,}	info	product		箭头串成链，像法条，不像人话。	改写成一句话。	内部复盘	active
+E-031	pattern	product	[^\s|｜]{1,10}(\s*｜\s*[^\s|｜]{1,10}){3,}	info	product		竖线把几件事堆在一格，读起来费劲。	拆成几句或者一张表。	内部复盘	active
+E-032	pattern	product	(已|均)(严格)?(按照|遵循|符合)[^\n。]{0,16}(规范|要求|标准)	info	product		过程话：写自己做了什么，而不是结果是什么。	删掉，只写结果。	内部复盘	active
+E-033	pattern	product	(显著|大幅|极大)(提升|提高|改善|降低)	suggest	product,marketing		没有数字的「显著」。	写出具体数字。	维护者补充	needs-review
+E-034	pattern	product	有效(地)?(提升|提高|解决|降低|减少)	suggest	product,marketing		没有数字的「有效」。	写出具体数字。	维护者补充	needs-review

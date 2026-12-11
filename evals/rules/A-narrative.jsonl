@@ -1,0 +1,43 @@
+{"rule_id": "A-001", "profile": "narrative", "should_match": ["心跳漏了一拍"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-002", "profile": "narrative", "should_match": ["破案了"], "should_not_match": ["案子结了。"]}
+{"rule_id": "A-003", "profile": "narrative", "should_match": ["意味深长"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-004", "profile": "narrative", "should_match": ["似笑非笑"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-005", "profile": "narrative", "should_match": ["挑了挑眉"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-006", "profile": "narrative", "should_match": ["薄唇"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-007", "profile": "narrative", "should_match": ["宛如"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-008", "profile": "narrative", "should_match": ["不禁"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-009", "profile": "narrative", "should_match": ["深深地"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-010", "profile": "narrative", "should_match": ["她的呼吸一滞。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-011", "profile": "narrative", "should_match": ["他心口一紧。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-012", "profile": "narrative", "should_match": ["一股寒意从脚底窜上脊背。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-013", "profile": "narrative", "should_match": ["冷汗顺着额头滑下来。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-014", "profile": "narrative", "should_match": ["他后背发凉。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-015", "profile": "narrative", "should_match": ["她攥着拳头，指节泛白。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-016", "profile": "narrative", "should_match": ["他的瞳孔骤然收缩。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-017", "profile": "narrative", "should_match": ["他的喉结上下滚动。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-018", "profile": "narrative", "should_match": ["她攥紧了衣角。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-019", "profile": "narrative", "should_match": ["指甲掐进掌心。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-020", "profile": "narrative", "should_match": ["她的眼眶泛红。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-021", "profile": "narrative", "should_match": ["一股悲伤涌上心头。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-022", "profile": "narrative", "should_match": ["他的太阳穴突突地跳。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-023", "profile": "narrative", "should_match": ["空气仿佛凝固。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-024", "profile": "narrative", "should_match": ["时间仿佛静止。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-025", "profile": "narrative", "should_match": ["灯光似乎暗了下来。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-026", "profile": "narrative", "should_match": ["空气中弥漫着说不清的气息。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-027", "profile": "narrative", "should_match": ["这笔账，先记着。", "这笔账，我记着。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-028", "profile": "narrative", "should_match": ["声音没抖，但比刚才稳。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-029", "profile": "narrative", "should_match": ["比之前的都重。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-030", "profile": "narrative", "should_match": ["慢点吃，没人和你抢。", "慢慢吃，没人抢。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-031", "profile": "narrative", "should_match": ["睡吧，我守着。", "你先睡，我在这儿。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-032", "profile": "narrative", "should_match": ["你去，我跟。", "你走，我跟着。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-033", "profile": "narrative", "should_match": ["这句话，我记住了。", "这话我记着了。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-034", "profile": "narrative", "should_match": ["行，我认。", "成，我认了。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-035", "profile": "narrative", "should_match": ["他拿了一支烟，没抽。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-036", "profile": "narrative", "should_match": ["她低吼一声。"], "should_not_match": ["她提高了嗓门。"]}
+{"rule_id": "A-037", "profile": "narrative", "should_match": ["理智的弦绷断了。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-038", "profile": "narrative", "should_match": ["他守住最后一丝理智。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-039", "profile": "narrative", "should_match": ["他露出一抹冷笑。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-040", "profile": "narrative", "should_match": ["他扯了扯嘴角。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-041", "profile": "narrative", "should_match": ["她的眸子很亮。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-042", "profile": "narrative", "should_match": ["这个故事告诉我们一个道理。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "A-043", "profile": "narrative", "should_match": ["那一刻，他终于明白了。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}

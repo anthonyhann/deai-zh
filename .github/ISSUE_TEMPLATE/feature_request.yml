@@ -1,0 +1,23 @@
+name: 功能建议
+description: 想增加新的体裁、新的检查方式，或者改进改写流程
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: 你想加什么
+      placeholder: 希望能检查繁体中文
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么需要它
+      description: 说明使用场景。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 你有实现思路吗
+      description: 选填。有思路会更快落地。

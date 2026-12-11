@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# 改写稿和改写清单（由 /deai 生成）
+*-去AI味.md
+*-去AI味-清单.md
+
+# 评测输出
+test-results/
+.skill-up/
+
+# 系统和编辑器
+.DS_Store
+.idea/
+.vscode/

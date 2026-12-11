@@ -1,0 +1,22 @@
+id: rewrite-product
+title: /deai 改写产品文档，保留数字和日期并核对
+input:
+  prompt: |
+    /deai 改写 evals/fixtures/product-before.md，体裁是产品文档。
+    期望：先运行 scripts/deai.py scan；只改标出来的地方；错别字直接改；
+    原文里的数字、日期和行数保持不变；没有写具体要求的地方不要自己补内容，记为需要确认；
+    改写稿另存为 evals/fixtures/product-去AI味.md，并写一份改写清单；
+    运行 scripts/deai.py verify 核对改前改后。
+    最终回复贴出改写稿全文和核对结果。
+constraints:
+  timeout_seconds: 600
+  max_turns: 4
+expect:
+  must_contain: ["20000", "2026-12-31"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        any: ["改写清单", "改动"]
+    - output_contains:
+        any: ["PASS", "核对通过", "通过"]

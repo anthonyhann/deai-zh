@@ -1,0 +1,34 @@
+{"rule_id": "E-001", "profile": "product", "should_match": ["不变量"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-002", "profile": "product", "should_match": ["闸门"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-003", "profile": "product", "should_match": ["权威源"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-004", "profile": "product", "should_match": ["裁定"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-005", "profile": "product", "should_match": ["锚点"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-006", "profile": "product", "should_match": ["合理"], "should_not_match": ["道理很简单。"]}
+{"rule_id": "E-007", "profile": "product", "should_match": ["适当"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-008", "profile": "product", "should_match": ["尽量"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-009", "profile": "product", "should_match": ["友好"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-010", "profile": "product", "should_match": ["灵活"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-011", "profile": "product", "should_match": ["必要时"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-012", "profile": "product", "should_match": ["快速"], "should_not_match": ["响应速度达到 100 毫秒。"]}
+{"rule_id": "E-013", "profile": "product", "should_match": ["良好"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-014", "profile": "product", "should_match": ["足够"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-015", "profile": "product", "should_match": ["优雅"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-016", "profile": "product", "should_match": ["简洁"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-017", "profile": "product", "should_match": ["正确"], "should_not_match": ["结果和预期一致。"]}
+{"rule_id": "E-018", "profile": "product", "should_match": ["正常"], "should_not_match": ["系统运行平稳。"]}
+{"rule_id": "E-019", "profile": "product", "should_match": ["尽快"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-020", "profile": "product", "should_match": ["适时"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-021", "profile": "product", "should_match": ["相应地"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-022", "profile": "product", "should_match": ["这段旅程让他成长。"], "should_not_match": ["先梳理用户旅程。"]}
+{"rule_id": "E-023", "profile": "product", "should_match": ["先统一口径。"], "should_not_match": ["统计口径保持不变。"]}
+{"rule_id": "E-024", "profile": "product", "should_match": ["本文将介绍导出功能。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-025", "profile": "product", "should_match": ["本节将介绍字段。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-026", "profile": "product", "should_match": ["如上所述，导出最多两万行。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-027", "profile": "product", "should_match": ["下文将分别说明。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-028", "profile": "product", "should_match": ["接下来我们看看字段。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-029", "profile": "product", "should_match": ["以上就是全部内容。"], "should_not_match": ["以上问题请尽快处理。"]}
+{"rule_id": "E-030", "profile": "product", "should_match": ["商家列表 → 筛选 → 导出 → 下载 → 通知。"], "should_not_match": ["商家列表 → 筛选 → 导出。"]}
+{"rule_id": "E-031", "profile": "product", "should_match": ["范围 ｜ 时间 ｜ 负责人 ｜ 备注"], "should_not_match": ["范围 ｜ 时间"]}
+{"rule_id": "E-032", "profile": "product", "should_match": ["已严格按照规范完成开发。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-033", "profile": "product", "should_match": ["导出速度显著提升。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "E-034", "profile": "product", "should_match": ["有效提升了效率。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}

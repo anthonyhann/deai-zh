@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # 脚本只用标准库，这一步不安装任何依赖
+      - name: 自检
+        run: python3 scripts/deai.py --selftest
+
+      - name: 回归（规则正反例、成对样例、配置检查）
+        run: bash evals/run.sh
+
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # 检查脚本的 JSON 输出和公开的接口约定是否一致
+      - name: 接口约定
+        run: |
+          pip install jsonschema
+          python3 - <<'PY'
+          import json, pathlib, subprocess, sys, tempfile
+          from jsonschema import validate
+          for name, profile in (("story-before.md", "narrative"), ("prd-before.md", "product")):
+              with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                  path = f.name
+              subprocess.run([sys.executable, "scripts/deai.py", "scan", "examples/" + name,
+                              "--profile", profile, "--format", "json"], stdout=open(path, "w"), check=True)
+              validate(json.load(open(path, encoding="utf-8")),
+                       json.load(open("docs/contracts/report.schema.json", encoding="utf-8")))
+              print(name, "符合接口约定")
+          PY

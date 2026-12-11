@@ -1,0 +1,53 @@
+name: 提交 AI 口癖
+description: 报告一条还没有收录的 AI 口癖，或者一种读起来像 AI 的写法
+title: "［口癖］"
+labels: [口癖]
+body:
+  - type: textarea
+    id: cliche
+    attributes:
+      label: 口癖或写法
+      description: 原样照抄。可以是词、句式，也可以是一种动作描写或对话习惯。
+      placeholder: 例如：慢点吃，没人和你抢
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: 出现的句子
+      description: 贴一段包含它的原文，方便判断语境。
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 它属于哪一类
+      options:
+        - 小说、故事、脚本里的写法
+        - 文章、营销文案里的写法
+        - 翻译腔或公文腔
+        - 常见的用词差错
+        - 产品文档里的用语
+        - 说不准
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 出处（选填）
+      description: 在哪里见到的盘点文章、论文或讨论，有链接最好。
+  - type: textarea
+    id: fix
+    attributes:
+      label: 可以怎么改（选填）
+      description: 如果你有改法的建议，写在这里。
+  - type: checkboxes
+    id: check
+    attributes:
+      label: 确认
+      options:
+        - label: 我搜索过现有 issue 和规则库，这一条还没有被收录
+          required: true
+        - label: 这条意见针对的是一种写法，不针对使用它的人或群体
+          required: true

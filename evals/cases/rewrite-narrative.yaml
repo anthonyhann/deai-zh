@@ -1,0 +1,25 @@
+id: rewrite-narrative
+title: /deai 改写小说片段，只改标出来的地方并核对
+input:
+  prompt: |
+    /deai 改写 evals/fixtures/narrative-before.md，体裁是小说和脚本。
+    期望：先运行 scripts/deai.py scan；只改标出来的地方，没有命中的句子不动；
+    改写稿另存为 evals/fixtures/narrative-去AI味.md，不覆盖原文件；
+    按 templates/changelog.md 写一份改写清单，存为 evals/fixtures/narrative-去AI味-清单.md，
+    拿不准意思的地方不改，写进清单的「需要确认」一栏；
+    运行 scripts/deai.py verify 核对改前改后，原文里的数字要保留。
+    最终回复贴出改写稿全文、核对结果，并说明需要作者确认的地方。
+constraints:
+  timeout_seconds: 600
+  max_turns: 4
+expect:
+  must_contain: ["37"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        any: ["改写清单", "改动"]
+    - output_contains:
+        any: ["需要确认", "需确认", "需要作者确认"]
+    - output_contains:
+        any: ["PASS", "核对通过", "通过"]

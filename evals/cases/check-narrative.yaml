@@ -1,0 +1,23 @@
+id: check-narrative
+title: /deai-check 检查小说片段，报告命中并补充需要读上下文的问题
+input:
+  prompt: |
+    /deai-check 检查 evals/fixtures/narrative-before.md。这是一段小说，体裁是小说和脚本。
+    期望：运行 scripts/deai.py scan；报告第一行写结论和必须改、建议改、提示的数量；
+    按类别列出每一处命中，带行号、原文、为什么有问题和建议怎么改；
+    再按 references/judgment.md 把原文看一遍，把需要读上下文才能确定的问题补上，带 J 类编号；
+    只检查，不改写原文。最终回复一次性给出完整的检查报告。
+constraints:
+  timeout_seconds: 600
+  max_turns: 4
+expect:
+  must_contain: ["建议改"]
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        any: ["A-0", "A-1"]
+    - output_contains:
+        any: ["必须改"]
+    - output_contains:
+        any: ["J1-", "J2-", "J3-", "J4-", "J5-", "J11-", "J12-", "没有发现"]

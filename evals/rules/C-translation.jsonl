@@ -1,0 +1,12 @@
+{"rule_id": "C-001", "profile": "product", "should_match": ["对流程进行优化。"], "should_not_match": ["会议进行中。"]}
+{"rule_id": "C-002", "profile": "product", "should_match": ["他被这部电影所感动。"], "should_not_match": ["他被这个故事感动了。"]}
+{"rule_id": "C-003", "profile": "product", "should_match": ["对于新人而言，这很难。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-004", "profile": "product", "should_match": ["基于成本的考虑，先不做。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-005", "profile": "product", "should_match": ["这项工作有着重要的意义。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-006", "profile": "product", "should_match": ["这次改版具有重要意义。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-007", "profile": "product", "should_match": ["推进信息化建设。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-008", "profile": "product", "should_match": ["为项目保驾护航。"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}
+{"rule_id": "C-009", "profile": "product", "should_match": ["有效地"], "should_not_match": ["出错率降到 0.5%。"]}
+{"rule_id": "C-010", "profile": "product", "should_match": ["大力"], "should_not_match": ["投入了三个人做了一个月。"]}
+{"rule_id": "C-011", "profile": "product", "should_match": ["切实"], "should_not_match": ["方案可以落地。"]}
+{"rule_id": "C-012", "profile": "product", "should_match": ["予以"], "should_not_match": ["他早上七点出门，路过早餐店买了一杯豆浆。"]}

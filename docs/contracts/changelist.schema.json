@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "去AI味改写清单",
+  "description": "一次改写的全部改动、没改的发现和待确认的问题。由模型在改写时按 templates/changelist.md 的结构生成，可再用 scripts/deai.py verify 核对。字段含义见 ../data-model.md。",
+  "type": "object",
+  "required": ["file_before", "file_after", "profile", "changes", "not_changed", "questions", "verify"],
+  "properties": {
+    "file_before": {"type": "string"},
+    "file_after": {"type": "string"},
+    "profile": {"enum": ["narrative", "article", "marketing", "product"]},
+    "changes": {"type": "array", "items": {"$ref": "#/definitions/change"}},
+    "not_changed": {"type": "array", "items": {"$ref": "#/definitions/finding"}},
+    "questions": {"type": "array", "items": {"type": "string"}},
+    "verify": {"$ref": "#/definitions/verifyResult"}
+  },
+  "definitions": {
+    "severity": {"enum": ["must", "suggest", "info"]},
+    "category": {"enum": ["narrative", "expository", "translation", "usage", "product"]},
+    "change": {
+      "type": "object",
+      "required": ["change_id", "rule_id", "action", "before", "after", "line_before", "certainty"],
+      "properties": {
+        "change_id": {"type": "string"},
+        "rule_id": {"type": "string", "pattern": "^[A-Z]\\d?-\\d{3}$"},
+        "action": {"enum": ["delete", "replace", "split", "merge", "reorder", "correct"]},
+        "before": {"type": "string", "minLength": 1},
+        "after": {"type": "string"},
+        "line_before": {"type": "integer", "minimum": 1},
+        "certainty": {"enum": ["sure", "guess"]}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["rule_id", "line", "excerpt", "severity", "category", "why"],
+      "properties": {
+        "rule_id": {"type": "string", "pattern": "^[A-Z]\\d?-\\d{3}$"},
+        "line": {"type": "integer", "minimum": 1},
+        "excerpt": {"type": "string"},
+        "severity": {"$ref": "#/definitions/severity"},
+        "category": {"$ref": "#/definitions/category"},
+        "why": {"type": "string"}
+      }
+    },
+    "verifyResult": {
+      "type": "object",
+      "required": ["numbers_ok", "urls_ok", "protected_ok", "negation_ok", "length_ratio", "length_ok", "rescan_must", "pass"],
+      "properties": {
+        "numbers_ok": {"type": "boolean"},
+        "urls_ok": {"type": "boolean"},
+        "protected_ok": {"type": "boolean"},
+        "negation_ok": {"type": "boolean"},
+        "length_ratio": {"type": "number"},
+        "length_ok": {"type": "boolean"},
+        "rescan_must": {"type": "integer", "minimum": 0},
+        "pass": {"type": "boolean"}
+      }
+    }
+  }
+}
